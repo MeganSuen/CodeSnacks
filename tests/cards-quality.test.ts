@@ -16,8 +16,8 @@ const privateVocabulary = [
   'validator',
 ]
 
-test('the growing open-source library contains 92 complete cards', () => {
-  assert.equal(cards.length, 92)
+test('the open-source library contains 120 complete cards', () => {
+  assert.equal(cards.length, 120)
   assert.equal(new Set(cards.map((card) => card.id)).size, cards.length)
 
   for (const card of cards) {
@@ -35,6 +35,26 @@ test('the growing open-source library contains 92 complete cards', () => {
 test('every category currently shown in the UI contains at least one card', () => {
   for (const category of categories) {
     assert.ok(cards.some((card) => card.category === category), category)
+  }
+})
+
+test('the 120-card library keeps its reviewed category distribution', () => {
+  const expectedCounts = new Map([
+    ['基础语法', 16],
+    ['字符串', 15],
+    ['数据结构', 20],
+    ['控制流程', 20],
+    ['函数', 18],
+    ['错误与文件', 16],
+    ['模块与对象', 15],
+  ])
+
+  for (const category of categories) {
+    assert.equal(
+      cards.filter((card) => card.category === category).length,
+      expectedCounts.get(category),
+      category,
+    )
   }
 })
 

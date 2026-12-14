@@ -25,6 +25,14 @@ test('English terms and code symbols find the expected cards', () => {
   assert.equal(resultIds('.')[0], 'attribute-method')
 })
 
+test('the expanded library is searchable by newer beginner topics', () => {
+  assert.equal(resultIds('tuple')[0], 'tuple')
+  assert.equal(resultIds('*args')[0], 'args')
+  assert.equal(resultIds('@dataclass')[0], 'dataclass')
+  assert.equal(resultIds('csv')[0], 'csv-dict-reader')
+  assert.equal(resultIds('%')[0], 'floor-division-modulo')
+})
+
 test('search reads card body and code without mutating card data', () => {
   const before = JSON.stringify(cards)
 
