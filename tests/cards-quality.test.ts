@@ -16,8 +16,8 @@ const privateVocabulary = [
   'validator',
 ]
 
-test('the growing open-source library contains 64 complete cards', () => {
-  assert.equal(cards.length, 64)
+test('the growing open-source library contains 92 complete cards', () => {
+  assert.equal(cards.length, 92)
   assert.equal(new Set(cards.map((card) => card.id)).size, cards.length)
 
   for (const card of cards) {

@@ -225,4 +225,18 @@ export const controlFlowCards: Card[] = [
     realWorldUse: '两个简单结果之间快速选择时，项目中常见这种紧凑写法。',
     keywords: ['条件表达式', '三元表达式', 'conditional expression', 'if else', '二选一'],
   },
+  {
+    id: 'loop-accumulator',
+    title: '循环累计结果',
+    category: '控制流程',
+    code: 'prices = [12, 18, 25]\ntotal = 0\n\nfor price in prices:\n    total += price',
+    oneLineExplanation: 'total 从 0 开始，每轮加上当前价格，循环结束后得到总和 55。',
+    details: [
+      { code: 'total = 0', meaning: '在循环前准备一个保存累计结果的变量。' },
+      { code: 'price', meaning: '每轮拿到列表中的一个价格。' },
+      { code: 'total += price', meaning: '把当前价格加入已有总和。' },
+    ],
+    realWorldUse: '统计总金额、合计数量或计算符合条件的项目数时常见累计变量。',
+    keywords: ['循环累计', '累加器', 'accumulator', 'total', '+='],
+  },
 ]
