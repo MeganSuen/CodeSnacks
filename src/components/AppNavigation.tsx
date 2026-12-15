@@ -1,4 +1,4 @@
-export type AppView = 'study' | 'library' | 'records'
+export type AppView = 'study' | 'quiz' | 'library' | 'records'
 
 interface AppNavigationProps {
   activeView: AppView
@@ -7,6 +7,7 @@ interface AppNavigationProps {
 
 const items: Array<{ id: AppView; label: string }> = [
   { id: 'study', label: '学习' },
+  { id: 'quiz', label: '自测' },
   { id: 'library', label: '卡片库' },
   { id: 'records', label: '记录' },
 ]
@@ -25,6 +26,16 @@ function NavigationIcon({ view }: { view: AppView }) {
     return (
       <svg aria-hidden="true" viewBox="0 0 24 24">
         <path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H11v16H7.5A2.5 2.5 0 0 0 5 21.5v-16ZM19 5.5A2.5 2.5 0 0 0 16.5 3H13v16h3.5a2.5 2.5 0 0 1 2.5 2.5v-16Z" />
+      </svg>
+    )
+  }
+
+  if (view === 'quiz') {
+    return (
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <rect height="16" rx="3" width="15" x="4.5" y="4" />
+        <path d="M9.5 9.3a2.6 2.6 0 0 1 5 .8c0 1.9-2.5 2-2.5 3.7" />
+        <path d="M12 17h.01" />
       </svg>
     )
   }

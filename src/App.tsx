@@ -3,6 +3,7 @@ import { AppNavigation, type AppView } from './components/AppNavigation'
 import { CardLibrary } from './components/CardLibrary'
 import { LearningRecords } from './components/LearningRecords'
 import { SearchPanel } from './components/SearchPanel'
+import { SelfTest } from './components/SelfTest'
 import { StudyCard } from './components/StudyCard'
 import { cards, categories, type Category } from './data/cards'
 import { useStudyState } from './hooks/useStudyState'
@@ -203,6 +204,14 @@ export default function App() {
 
           <p className="swipe-hint">也可以左右滑动</p>
         </div>
+      ) : activeView === 'quiz' ? (
+        <SelfTest
+          cards={cards}
+          favoriteIds={progress.favoriteIds}
+          understanding={progress.understanding}
+          onOpenCard={openCardFromBrowse}
+          onSearch={() => setSearchOpen(true)}
+        />
       ) : activeView === 'library' ? (
         <CardLibrary
           cards={cards}
