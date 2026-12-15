@@ -127,7 +127,7 @@ export default function App() {
                 aria-hidden="true"
                 className="brand-mark"
                 height="44"
-                src="/icons/icon-192-v5.png"
+                src="/icons/icon-192-v6.png"
                 width="44"
               />
               <h1>CodeSnacks</h1>

@@ -8,7 +8,7 @@ export default defineConfig({
     VitePWA({
       injectRegister: 'auto',
       registerType: 'autoUpdate',
-      includeAssets: ['apple-touch-icon-v5.png'],
+      includeAssets: ['apple-touch-icon-v6.png'],
       manifest: {
         id: '/',
         name: 'CodeSnacks',
@@ -23,15 +23,15 @@ export default defineConfig({
         theme_color: '#fff4cf',
         icons: [
           {
-            src: '/icons/icon-192-v5.png',
+            src: '/icons/icon-192-v6.png',
             sizes: '192x192',
             type: 'image/png',
           },
           {
-            src: '/icons/icon-512-v5.png',
+            src: '/icons/icon-512-v6.png',
             sizes: '512x512',
             type: 'image/png',
-            purpose: 'any maskable',
+            purpose: 'any',
           },
         ],
       },
