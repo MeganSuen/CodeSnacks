@@ -221,6 +221,7 @@ export default function App() {
         />
       )}
 
+      <div aria-hidden="true" className="navigation-backdrop" />
       <AppNavigation activeView={activeView} onChange={changeView} />
 
       {searchOpen ? (

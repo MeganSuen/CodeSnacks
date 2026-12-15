@@ -687,6 +687,27 @@ button:focus-visible {
   padding-bottom: 4px;
 }
 
+.navigation-backdrop {
+  position: fixed;
+  z-index: 39;
+  left: 50%;
+  bottom: 0;
+  width: min(100%, 540px);
+  height: calc(124px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 244, 207, 0),
+    rgba(255, 244, 207, 0.22) 35%,
+    rgba(255, 244, 207, 0.7) 100%
+  );
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.72) 42%, #000 72%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.72) 42%, #000 72%);
+}
+
 .app-navigation {
   position: fixed;
   z-index: 40;

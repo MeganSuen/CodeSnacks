@@ -13,6 +13,33 @@ interface SearchPanelProps {
   onStatus: (cardId: string, status: Understanding) => void
 }
 
+const emptySearchPrompts = [
+  {
+    title: 'Cache miss.',
+    detail: '搜一下，让记忆重新命中。',
+  },
+  {
+    title: '忘了很正常。',
+    detail: '搜索是程序员的第二记忆。',
+  },
+  {
+    title: '>>> recall(query)',
+    detail: '输入一个线索，继续运行。',
+  },
+  {
+    title: '先 grep，再猜。',
+    detail: '关键词、代码和符号都可以。',
+  },
+  {
+    title: 'Debug 一下记忆。',
+    detail: '从一个关键词开始排查。',
+  },
+  {
+    title: '不背语法，随用随查。',
+    detail: '这也是程序员的正常工作流。',
+  },
+] as const
+
 export function SearchPanel({
   cards,
   favoriteIds,
@@ -24,6 +51,9 @@ export function SearchPanel({
   const [query, setQuery] = useState('')
   const [selectedCardId, setSelectedCardId] = useState<string | null>(null)
   const [expanded, setExpanded] = useState(true)
+  const [emptyPrompt] = useState(
+    () => emptySearchPrompts[Math.floor(Math.random() * emptySearchPrompts.length)],
+  )
   const results = useMemo(() => searchCards(cards, query), [cards, query])
   const selectedCard = cards.find((card) => card.id === selectedCardId)
 
@@ -107,8 +137,8 @@ export function SearchPanel({
                 )
               ) : (
                 <div className="search-empty">
-                  <strong>随时回来查一眼</strong>
-                  <p>搜索标题、中文解释、代码或符号，不会改变学习状态。</p>
+                  <strong>{emptyPrompt.title}</strong>
+                  <p>{emptyPrompt.detail}</p>
                 </div>
               )}
             </div>
