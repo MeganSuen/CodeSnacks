@@ -92,7 +92,8 @@ export function StudyCard({
           onClick={() => onStatus('understood')}
           type="button"
         >
-          <span aria-hidden="true">✓</span> 看懂了
+          <span aria-hidden="true" className="status-symbol">✓</span>
+          看懂了
         </button>
         <button
           aria-pressed={status === 'learning'}
@@ -100,7 +101,12 @@ export function StudyCard({
           onClick={() => onStatus('learning')}
           type="button"
         >
-          <span aria-hidden="true">↺</span> 还不熟
+          <svg aria-hidden="true" className="status-icon" viewBox="0 0 24 24">
+            <path d="M4.5 8h15l-1 11h-13l-1-11Z" />
+            <path d="M3.5 5h17v3h-17z" />
+            <path d="M9 12h6" />
+          </svg>
+          还不熟
         </button>
       </div>
     </article>

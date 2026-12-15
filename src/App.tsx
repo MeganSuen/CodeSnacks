@@ -105,10 +105,17 @@ export default function App() {
     <main className="app-shell">
       <header className="app-header">
         <div className="brand">
-          <span className="brand-mark" aria-hidden="true">{'{·}'}</span>
+          <img
+            alt=""
+            aria-hidden="true"
+            className="brand-mark"
+            height="44"
+            src="/icons/icon-192-v3.png"
+            width="44"
+          />
           <div>
             <h1>CodeSnacks</h1>
-            <p>一次一小口 · Python</p>
+            <p>一次一小口，看懂 Python</p>
           </div>
         </div>
         <div className="header-actions">
@@ -123,9 +130,14 @@ export default function App() {
               <path d="m15.2 15.2 4 4" />
             </svg>
           </button>
-          <button className="random-button" onClick={showRandomCard} type="button">
-            <span aria-hidden="true">↝</span>
-            随机一张
+          <button
+            aria-label="随机一张"
+            className="random-button"
+            onClick={showRandomCard}
+            type="button"
+          >
+            <span aria-hidden="true">✦</span>
+            <span className="random-button-label">随机一张</span>
           </button>
         </div>
       </header>
