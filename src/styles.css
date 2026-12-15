@@ -1,7 +1,15 @@
+@font-face {
+  font-family: "CodeSnacks Display";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("/fonts/noto-sans-sc-headings-900.woff2") format("woff2");
+}
+
 :root {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Noto Sans CJK SC", sans-serif;
   color: #1c1b1a;
-  background: #fff4cf;
+  background: #ffe0ad;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -25,19 +33,29 @@
 html {
   min-width: 320px;
   min-height: 100%;
-  background: #fff4cf;
+  background: #ffe0ad;
 }
 
 body {
+  position: relative;
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
   min-height: 100dvh;
   overflow-x: hidden;
+  background: #fff4cf;
+}
+
+body::before {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
   background:
-    radial-gradient(circle at 4% -7%, rgba(255, 106, 34, 0.2), transparent 22rem),
-    radial-gradient(circle at 105% 8%, rgba(255, 195, 62, 0.24), transparent 18rem),
-    #fff4cf;
+    radial-gradient(ellipse 105% 28rem at 12% -4rem, rgba(255, 106, 34, 0.28), transparent 72%),
+    radial-gradient(ellipse 90% 24rem at 104% 2rem, rgba(255, 195, 62, 0.23), transparent 74%),
+    linear-gradient(180deg, #ffe0ad 0%, #fff0c5 15rem, #fff4cf 28rem, #fff4cf 100%);
+  content: '';
 }
 
 button {
@@ -54,6 +72,8 @@ button:focus-visible {
 }
 
 .app-shell {
+  position: relative;
+  z-index: 1;
   width: min(100%, 540px);
   min-height: 100vh;
   min-height: 100dvh;
@@ -98,8 +118,9 @@ button:focus-visible {
 
 .brand h1 {
   margin: 0;
+  font-family: "CodeSnacks Display", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
   font-size: 1.28rem;
-  font-weight: 780;
+  font-weight: 900;
   letter-spacing: -0.035em;
 }
 
@@ -925,8 +946,45 @@ button:focus-visible {
   color: var(--accent-strong);
 }
 
+.quiz-launch-control {
+  display: grid;
+  place-items: center;
+  gap: 9px;
+  margin-top: 22px;
+}
+
 .quiz-start-button {
-  margin-top: 14px;
+  width: 116px;
+  min-height: 116px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e95a16;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #ff7b31 0%, var(--accent) 56%, #e94d13 100%);
+  font-size: 1.08rem;
+  font-weight: 780;
+  line-height: 1.18;
+  box-shadow:
+    0 15px 28px rgba(191, 75, 14, 0.24),
+    inset 0 2px 0 rgba(255, 255, 255, 0.27),
+    0 0 0 8px rgba(255, 106, 34, 0.08);
+  transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
+}
+
+.quiz-start-button:active:not(:disabled) {
+  transform: translateY(1px) scale(0.95);
+  box-shadow:
+    0 7px 15px rgba(191, 75, 14, 0.2),
+    inset 0 3px 8px rgba(145, 42, 5, 0.16),
+    0 0 0 5px rgba(255, 106, 34, 0.07);
+}
+
+.quiz-start-caption {
+  color: #8d857b;
+  font-size: 0.75rem;
+  font-weight: 650;
 }
 
 .quiz-session-header {
@@ -1281,7 +1339,9 @@ button:focus-visible {
 .view-heading h2 {
   margin: 0;
   color: var(--ink);
+  font-family: "CodeSnacks Display", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
   font-size: 2rem;
+  font-weight: 900;
   line-height: 1.08;
   letter-spacing: -0.045em;
 }
@@ -1565,6 +1625,27 @@ button:focus-visible {
   margin: 7px 0 0;
   font-size: 0.8rem;
   line-height: 1.6;
+}
+
+.records-view .records-empty strong {
+  margin-top: 0;
+}
+
+.records-view .records-empty code {
+  color: var(--accent-strong);
+  font-family: "SFMono-Regular", "Cascadia Code", Consolas, monospace;
+  font-size: 1rem;
+}
+
+@media (hover: hover) {
+  .quiz-start-button:hover:not(:disabled) {
+    transform: translateY(-4px) scale(1.035);
+    filter: saturate(1.08);
+    box-shadow:
+      0 21px 34px rgba(191, 75, 14, 0.3),
+      inset 0 2px 0 rgba(255, 255, 255, 0.34),
+      0 0 0 13px rgba(255, 106, 34, 0.1);
+  }
 }
 
 @keyframes card-arrive {

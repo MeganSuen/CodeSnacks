@@ -19,8 +19,8 @@ export default defineConfig({
         scope: '/',
         display: 'standalone',
         orientation: 'portrait-primary',
-        background_color: '#fff4cf',
-        theme_color: '#fff4cf',
+        background_color: '#ffe0ad',
+        theme_color: '#ffe0ad',
         icons: [
           {
             src: '/icons/icon-192-v6.png',
@@ -37,7 +37,7 @@ export default defineConfig({
       },
       workbox: {
         cleanupOutdatedCaches: true,
-        globPatterns: ['**/*.{js,css,html,svg,png}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
         navigateFallback: 'index.html',
       },
     }),

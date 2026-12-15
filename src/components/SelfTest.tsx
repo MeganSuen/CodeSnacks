@@ -312,7 +312,6 @@ export function SelfTest({
 
       <div className="list-heading quiz-scope-heading">
         <strong>自测范围</strong>
-        <span>{sessionSize} 题一轮</span>
       </div>
       <div className="quiz-scope-list">
         {(Object.keys(scopeLabels) as QuizScope[]).map((item) => (
@@ -329,14 +328,19 @@ export function SelfTest({
           </button>
         ))}
       </div>
-      <button
-        className="quiz-primary-button quiz-start-button"
-        disabled={sessionSize === 0}
-        onClick={() => startQuiz()}
-        type="button"
-      >
-        {sessionSize > 0 ? `开始 ${sessionSize} 题` : '这个范围还没有卡片'}
-      </button>
+      <div className="quiz-launch-control">
+        <button
+          aria-label={`开始 ${sessionSize} 题自测`}
+          className="quiz-primary-button quiz-start-button"
+          disabled={sessionSize === 0}
+          onClick={() => startQuiz()}
+          type="button"
+        >
+          <span>开始</span>
+          <span>自测</span>
+        </button>
+        <span className="quiz-start-caption">{sessionSize} 题一轮</span>
+      </div>
     </section>
   )
 }

@@ -95,9 +95,8 @@ export function LearningRecords({
         </ul>
       ) : (
         <div className="records-empty">
-          <span aria-hidden="true">○</span>
-          <strong>这里还没有卡片</strong>
-          <p>只有主动点击学习状态或收藏后，卡片才会出现在相应记录里。</p>
+          <strong><code>learning_log = []</code></strong>
+          <p>还没有学习记录。点一次“看懂了”“还不熟”或收藏，第一条 log 就会写进来。</p>
         </div>
       )}
     </section>
