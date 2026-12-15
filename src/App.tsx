@@ -1,4 +1,7 @@
 import { useMemo, useRef, useState, type PointerEventHandler } from 'react'
+import { AppNavigation, type AppView } from './components/AppNavigation'
+import { CardLibrary } from './components/CardLibrary'
+import { LearningRecords } from './components/LearningRecords'
 import { SearchPanel } from './components/SearchPanel'
 import { StudyCard } from './components/StudyCard'
 import { cards, categories, type Category } from './data/cards'
@@ -17,6 +20,7 @@ export default function App() {
     : cards[0].id
   const [currentCardId, setCurrentCardId] = useState(initialCardId)
   const [activeFilter, setActiveFilter] = useState<CategoryFilter>('全部')
+  const [activeView, setActiveView] = useState<AppView>('study')
   const [expanded, setExpanded] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const swipeStart = useRef<{ x: number; y: number } | null>(null)
@@ -84,6 +88,17 @@ export default function App() {
     }
   }
 
+  const changeView = (view: AppView) => {
+    setActiveView(view)
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  }
+
+  const openCardFromBrowse = (cardId: string) => {
+    setActiveFilter('全部')
+    setActiveView('study')
+    showCard(cardId)
+  }
+
   const handlePointerDown: PointerEventHandler<HTMLElement> = (event) => {
     if (!event.isPrimary) return
     swipeStart.current = { x: event.clientX, y: event.clientY }
@@ -103,86 +118,110 @@ export default function App() {
 
   return (
     <main className="app-shell">
-      <header className="app-header">
-        <div className="brand">
-          <img
-            alt=""
-            aria-hidden="true"
-            className="brand-mark"
-            height="44"
-            src="/icons/icon-192-v3.png"
-            width="44"
-          />
-          <div>
-            <h1>CodeSnacks</h1>
-            <p>一次一小口，看懂 Python</p>
+      {activeView === 'study' ? (
+        <div className="study-view">
+          <header className="app-header">
+            <div className="brand">
+              <img
+                alt=""
+                aria-hidden="true"
+                className="brand-mark"
+                height="44"
+                src="/icons/icon-192-v3.png"
+                width="44"
+              />
+              <h1>CodeSnacks</h1>
+            </div>
+            <div className="header-actions">
+              <button
+                aria-label="搜索知识卡"
+                className="search-button"
+                onClick={() => setSearchOpen(true)}
+                type="button"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <circle cx="10.8" cy="10.8" r="5.8" />
+                  <path d="m15.2 15.2 4 4" />
+                </svg>
+              </button>
+              <button
+                aria-label="随机一张"
+                className="random-button"
+                onClick={showRandomCard}
+                type="button"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M4 7h3.5c5.5 0 4.5 10 9.5 10h3" />
+                  <path d="m17.5 14.5 2.5 2.5-2.5 2.5" />
+                  <path d="M4 17h3.5c2.2 0 3.2-1.6 4.2-3.5M13.1 9.6C14 8.1 15 7 17 7h3" />
+                  <path d="m17.5 4.5 2.5 2.5-2.5 2.5" />
+                </svg>
+                <span>随机</span>
+              </button>
+            </div>
+          </header>
+
+          <nav className="filter-list" aria-label="卡片分类">
+            {filters.map((filter) => (
+              <button
+                aria-pressed={activeFilter === filter}
+                className={activeFilter === filter ? 'filter-chip is-active' : 'filter-chip'}
+                key={filter}
+                onClick={() => changeFilter(filter)}
+                type="button"
+              >
+                {filter}
+              </button>
+            ))}
+          </nav>
+
+          <div className="card-stage" key={currentCard.id}>
+            <StudyCard
+              card={currentCard}
+              expanded={expanded}
+              favorite={progress.favoriteIds.includes(currentCard.id)}
+              status={progress.understanding[currentCard.id]}
+              onExpand={() => setExpanded((value) => !value)}
+              onFavorite={() => toggleFavorite(currentCard.id)}
+              onStatus={(status) => setUnderstanding(currentCard.id, status)}
+              onPointerDown={handlePointerDown}
+              onPointerUp={handlePointerUp}
+            />
           </div>
-        </div>
-        <div className="header-actions">
-          <button
-            aria-label="搜索知识卡"
-            className="search-button"
-            onClick={() => setSearchOpen(true)}
-            type="button"
-          >
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <circle cx="10.8" cy="10.8" r="5.8" />
-              <path d="m15.2 15.2 4 4" />
-            </svg>
-          </button>
-          <button
-            aria-label="随机一张"
-            className="random-button"
-            onClick={showRandomCard}
-            type="button"
-          >
-            <span aria-hidden="true">✦</span>
-            <span className="random-button-label">随机一张</span>
-          </button>
-        </div>
-      </header>
 
-      <nav className="filter-list" aria-label="卡片分类">
-        {filters.map((filter) => (
-          <button
-            aria-pressed={activeFilter === filter}
-            className={activeFilter === filter ? 'filter-chip is-active' : 'filter-chip'}
-            key={filter}
-            onClick={() => changeFilter(filter)}
-            type="button"
-          >
-            {filter}
-          </button>
-        ))}
-      </nav>
+          <nav className="card-navigation" aria-label="卡片翻页">
+            <button onClick={() => showRelativeCard(-1)} type="button">
+              <span aria-hidden="true">←</span> 上一张
+            </button>
+            <span className="card-position" aria-live="polite">
+              <strong>{currentIndex + 1}</strong> / {visibleCards.length}
+            </span>
+            <button onClick={() => showRelativeCard(1)} type="button">
+              下一张 <span aria-hidden="true">→</span>
+            </button>
+          </nav>
 
-      <div className="card-stage" key={currentCard.id}>
-        <StudyCard
-          card={currentCard}
-          expanded={expanded}
-          favorite={progress.favoriteIds.includes(currentCard.id)}
-          status={progress.understanding[currentCard.id]}
-          onExpand={() => setExpanded((value) => !value)}
-          onFavorite={() => toggleFavorite(currentCard.id)}
-          onStatus={(status) => setUnderstanding(currentCard.id, status)}
-          onPointerDown={handlePointerDown}
-          onPointerUp={handlePointerUp}
+          <p className="swipe-hint">也可以左右滑动</p>
+        </div>
+      ) : activeView === 'library' ? (
+        <CardLibrary
+          cards={cards}
+          favoriteIds={progress.favoriteIds}
+          understanding={progress.understanding}
+          onOpenCard={openCardFromBrowse}
+          onSearch={() => setSearchOpen(true)}
         />
-      </div>
+      ) : (
+        <LearningRecords
+          cards={cards}
+          favoriteIds={progress.favoriteIds}
+          understanding={progress.understanding}
+          onOpenCard={openCardFromBrowse}
+          onSearch={() => setSearchOpen(true)}
+        />
+      )}
 
-      <nav className="card-navigation" aria-label="卡片翻页">
-        <button onClick={() => showRelativeCard(-1)} type="button">
-          <span aria-hidden="true">←</span> 上一张
-        </button>
-        <span className="card-position" aria-live="polite">
-          <strong>{currentIndex + 1}</strong> / {visibleCards.length}
-        </span>
-        <button onClick={() => showRelativeCard(1)} type="button">
-          下一张 <span aria-hidden="true">→</span>
-        </button>
-      </nav>
-
-      <p className="swipe-hint">也可以左右滑动</p>
+      <AppNavigation activeView={activeView} onChange={changeView} />
 
       {searchOpen ? (
         <SearchPanel
