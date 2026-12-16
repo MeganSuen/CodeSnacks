@@ -49,3 +49,7 @@ npm run build
 GitHub Actions runs these checks on pull requests targeting `main` and on pushes to `main`. Cloudflare Pages provides branch previews and publishes `main` to the live site.
 
 Card content lives in [`src/data/cards`](src/data/cards/). Keep existing card IDs stable so saved progress stays linked. When adding cards, update the [card count and category tests](tests/cards-quality.test.ts).
+
+## License
+
+CodeSnacks is available under the [MIT License](LICENSE). The bundled font is distributed under the [SIL Open Font License 1.1](public/fonts/OFL-NotoSansSC.txt).
